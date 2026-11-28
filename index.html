@@ -1,0 +1,61 @@
+ 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS - Pagamento Pix</title>
+<style>
+body {
+background: #101010;
+color: white;
+font-family: Arial, sans-serif;
+text-align: center;
+padding: 25px;
+}
+main {
+max-width: 400px;
+margin: 60px auto;
+background: #202020;
+padding: 25px;
+border-radius: 20px;
+}
+h1 { color: #39e75f; }
+button {
+background: #39e75f;
+color: black;
+border: none;
+padding: 18px;
+width: 100%;
+border-radius: 12px;
+font-size: 18px;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>DS Impressão 3D</h1>
+<h2>Pagamento via Pix</h2>
+<p>Chave Pix - Celular</p>
+<h2>+55 43 98862-6238</h2>
+<button onclick="copiar()">Copiar chave Pix</button>
+<p id="status"></p>
+<p>Abra seu banco, cole a chave e informe o valor.</p>
+<p>Obrigado pela preferência!</p>
+</main>
+<script>
+async function copiar() {
+try {
+await navigator.clipboard.writeText("+5543988626238");
+document.getElementById("status").textContent =
+"Chave Pix copiada com sucesso!";
+} catch {
+document.getElementById("status").textContent =
+"Copie a chave manualmente.";
+}
+}
+</script>
+</body>
+                     </html>
+                     
