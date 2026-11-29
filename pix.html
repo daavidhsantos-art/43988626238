@@ -1,0 +1,86 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento Pix</title>
+<style>
+*{box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#fff0f5;
+min-height:100vh;
+margin:0;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+main{
+background:white;
+border-radius:28px;
+padding:30px 22px;
+width:100%;
+max-width:440px;
+text-align:center;
+box-shadow:0 8px 35px #0002;
+}
+h1{color:var(--cor);font-family:Georgia,serif;font-size:34px}
+h2{font-size:25px}
+#chave{font-size:23px;font-weight:bold;overflow-wrap:anywhere}
+button{
+background:var(--cor);
+color:white;
+border:0;
+border-radius:15px;
+padding:19px;
+width:100%;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+}
+p{line-height:1.5}
+footer{margin-top:25px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="nome"></h1>
+<h2>Pagamento via Pix</h2>
+<p id="tipo"></p>
+<p id="chave"></p>
+<button id="botao">Copiar chave Pix</button>
+<p id="status" role="status"></p>
+<p>Abra seu aplicativo bancário, cole a chave Pix e informe o valor.</p>
+<p>Confira o titular antes de pagar.</p>
+<p>Obrigado pela preferência!</p>
+<footer>Tecnologia DS Impressão 3D</footer>
+</main>
+<script>
+const p=new URLSearchParams(location.hash.slice(1));
+const nome=p.get('nome')||'Pagamento Pix';
+const pix=p.get('pix')||'';
+const tipo=p.get('tipo')||'Chave Pix';
+const cor=p.get('cor')||'db2777';
+const fundo=p.get('fundo')||'fff0f5';
+const hex=v=>/^[0-9a-f]{6}$/i.test(v);
+document.documentElement.style.setProperty('--cor','#'+(hex(cor)?cor:'db2777'));
+document.body.style.background='#'+(hex(fundo)?fundo:'fff0f5');
+document.getElementById('nome').textContent=nome;
+document.getElementById('tipo').textContent=tipo;
+document.getElementById('chave').textContent=pix||'Chave não cadastrada';
+document.title=nome+' - Pix';
+const b=document.getElementById('botao');
+b.disabled=!pix;
+b.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(pix);
+document.getElementById('status').textContent='Chave Pix copiada com sucesso!';
+}catch(e){
+document.getElementById('status').textContent='Selecione e copie a chave manualmente.';
+}
+};
+</script>
+</body>
+  </html>
+  
